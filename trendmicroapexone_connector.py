@@ -84,7 +84,9 @@ class TrendMicroApexOneConnector(BaseConnector):
     def _create_checksum(self, http_method, raw_url, headers, request_body):
         """This method is used to derive the checksum that is sent  with the HTTP request so that the request is accepted by the API"""
         string_to_hash = f"{http_method.upper()}|{raw_url.lower()}|{headers}|{request_body}"
-        base64_string = base64.b64encode(hashlib.sha256(str.encode(string_to_hash)).digest()).decode("utf-8")
+        base64_string = base64.b64encode(
+            hashlib.sha256(str.encode(string_to_hash)).digest()
+        ).decode("utf-8")
         return base64_string
 
     def _create_jwt_token(
@@ -115,7 +117,11 @@ class TrendMicroApexOneConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status Code: {response.status_code}. Empty response, no information in header"), None
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status Code: {response.status_code}. Empty response, no information in header",
+            ),
+            None,
         )
 
     def _process_html_response(self, response, action_result):
@@ -155,7 +161,9 @@ class TrendMicroApexOneConnector(BaseConnector):
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -198,7 +206,9 @@ class TrendMicroApexOneConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._base_url}{endpoint}"
@@ -231,7 +241,12 @@ class TrendMicroApexOneConnector(BaseConnector):
         except Exception as e:
             error_reason = self._get_error_message_from_exception(e)
 
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {error_reason}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {error_reason}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -276,7 +291,9 @@ class TrendMicroApexOneConnector(BaseConnector):
 
         ip_hostname = param["ip_hostname"]
 
-        ret_val, response = self._modify_device(action_result, ip_hostname, action="cmd_isolate_agent")
+        ret_val, response = self._modify_device(
+            action_result, ip_hostname, action="cmd_isolate_agent"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -301,7 +318,9 @@ class TrendMicroApexOneConnector(BaseConnector):
 
         ip_hostname = param["ip_hostname"]
 
-        ret_val, response = self._modify_device(action_result, ip_hostname, action="cmd_restore_isolated_agent")
+        ret_val, response = self._modify_device(
+            action_result, ip_hostname, action="cmd_restore_isolated_agent"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
