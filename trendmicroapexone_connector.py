@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from trendmicroapexone_consts import *
+import trendmicroapexone_consts as consts
 
 
 class RetVal(tuple):
@@ -61,23 +61,23 @@ class TrendMicroApexOneConnector(BaseConnector):
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = APEX_ONE_ERR_CODE_MSG
+                    error_code = consts.APEX_ONE_ERR_CODE_MSG
                     error_msg = e.args[0]
             else:
-                error_code = APEX_ONE_ERR_CODE_MSG
-                error_msg = APEX_ONE_ERR_MSG_UNAVAILABLE
+                error_code = consts.APEX_ONE_ERR_CODE_MSG
+                error_msg = consts.APEX_ONE_ERR_MSG_UNAVAILABLE
         except:
-            error_code = APEX_ONE_ERR_CODE_MSG
-            error_msg = APEX_ONE_ERR_MSG_UNAVAILABLE
+            error_code = consts.APEX_ONE_ERR_CODE_MSG
+            error_msg = consts.APEX_ONE_ERR_MSG_UNAVAILABLE
 
         try:
-            if error_code in APEX_ONE_ERR_CODE_MSG:
+            if error_code in consts.APEX_ONE_ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
-            self.debug_print(APEX_ONE_PARSE_ERR_MSG)
-            error_text = APEX_ONE_PARSE_ERR_MSG
+            self.debug_print(consts.APEX_ONE_PARSE_ERR_MSG)
+            error_text = consts.APEX_ONE_PARSE_ERR_MSG
 
         return error_text
 
@@ -255,7 +255,7 @@ class TrendMicroApexOneConnector(BaseConnector):
 
         self.save_progress("Connecting to endpoint")
 
-        endpoint = APEX_ONE_PRODUCT_AGENTS_ENDPOINT
+        endpoint = consts.APEX_ONE_PRODUCT_AGENTS_ENDPOINT
 
         self.save_progress("Retrieving list of agents")
 
@@ -270,7 +270,7 @@ class TrendMicroApexOneConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _modify_device(self, action_result, ip_hostname, action="cmd_isolate_agent"):
-        endpoint = APEX_ONE_PRODUCT_AGENTS_ENDPOINT
+        endpoint = consts.APEX_ONE_PRODUCT_AGENTS_ENDPOINT
 
         payload = {"act": action, "allow_multiple_match": False}
 
@@ -299,7 +299,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             return action_result.get_status()
 
         if response and not response.get("result_content"):
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_RESPONSE_EMPTY_MSG)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_RESPONSE_EMPTY_MSG)
 
         try:
             action_result.add_data(response["result_content"][0])
@@ -308,7 +308,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary["status"] = response["result_content"][0].get("isolation_status")
             summary["msg"] = response.get("result_description", "")
         except:
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_ERR_SERVER_RES)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -326,7 +326,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             return action_result.get_status()
 
         if response and (not response.get("result_content") or response.get("result_code") != 1):
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_RESPONSE_EMPTY_MSG)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_RESPONSE_EMPTY_MSG)
 
         try:
             action_result.add_data(response["result_content"][0])
@@ -335,7 +335,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary["status"] = response["result_content"][0].get("isolation_status")
             summary["msg"] = response.get("result_description", "")
         except:
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_ERR_SERVER_RES)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -343,7 +343,7 @@ class TrendMicroApexOneConnector(BaseConnector):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        endpoint = APEX_ONE_PRODUCT_AGENTS_ENDPOINT
+        endpoint = consts.APEX_ONE_PRODUCT_AGENTS_ENDPOINT
 
         ret_val, response = self._make_rest_call(endpoint, action_result, params=None)
 
@@ -351,7 +351,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             return action_result.get_status()
 
         if response and not response.get("result_content"):
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_RESPONSE_EMPTY_MSG)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_RESPONSE_EMPTY_MSG)
 
         try:
             action_result.add_data({"endpoints": response["result_content"]})
@@ -360,7 +360,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary["total_objects"] = len(response["result_content"])
             summary["msg"] = response.get("result_description", "")
         except:
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_ERR_SERVER_RES)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -370,7 +370,7 @@ class TrendMicroApexOneConnector(BaseConnector):
 
         ip_hostname = param["ip_hostname"]
 
-        endpoint = APEX_ONE_PRODUCT_AGENTS_ENDPOINT
+        endpoint = consts.APEX_ONE_PRODUCT_AGENTS_ENDPOINT
         if phantom.is_ip(ip_hostname):
             qs = f"?ip_address={ip_hostname}"
         else:
@@ -382,7 +382,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             return action_result.get_status()
 
         if response and (not response.get("result_content") or response.get("result_code") != 1):
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_RESPONSE_EMPTY_MSG)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_RESPONSE_EMPTY_MSG)
 
         try:
             action_result.add_data(response["result_content"][0])
@@ -391,7 +391,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary["msg"] = response.get("result_description", "")
             summary["total_objects"] = len(response["result_content"])
         except:
-            return action_result.set_status(phantom.APP_ERROR, APEX_ONE_ERR_SERVER_RES)
+            return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -468,7 +468,7 @@ def main():
             login_url = TrendMicroApexOneConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(login_url, timeout=consts.DEFAULT_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -481,7 +481,9 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, timeout=DEFAULT_TIMEOUT, data=data, headers=headers)
+            r2 = requests.post(
+                login_url, timeout=consts.DEFAULT_TIMEOUT, data=data, headers=headers
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))
