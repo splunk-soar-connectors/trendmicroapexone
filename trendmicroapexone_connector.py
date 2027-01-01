@@ -1,4 +1,4 @@
-# File: trendmicroapexone_connector.py
+# This source file is trendmicroapexone_connector.py.
 #
 # Copyright (c) 2022-2026 Splunk Inc.
 #

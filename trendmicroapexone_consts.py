@@ -1,4 +1,4 @@
-# File: trendmicroapexone_consts.py
+# This source file is trendmicroapexone_consts.py.
 #
 # Copyright (c) 2022-2026 Splunk Inc.
 #
