@@ -66,7 +66,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             else:
                 error_code = consts.APEX_ONE_ERR_CODE_MSG
                 error_msg = consts.APEX_ONE_ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.APEX_ONE_ERR_CODE_MSG
             error_msg = consts.APEX_ONE_ERR_MSG_UNAVAILABLE
 
@@ -75,7 +75,7 @@ class TrendMicroApexOneConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.APEX_ONE_PARSE_ERR_MSG)
             error_text = consts.APEX_ONE_PARSE_ERR_MSG
 
@@ -136,7 +136,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{error_text}\n"
@@ -307,7 +307,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary = action_result.update_summary({})
             summary["status"] = response["result_content"][0].get("isolation_status")
             summary["msg"] = response.get("result_description", "")
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -334,7 +334,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary = action_result.update_summary({})
             summary["status"] = response["result_content"][0].get("isolation_status")
             summary["msg"] = response.get("result_description", "")
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -359,7 +359,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary = action_result.update_summary({})
             summary["total_objects"] = len(response["result_content"])
             summary["msg"] = response.get("result_description", "")
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -390,7 +390,7 @@ class TrendMicroApexOneConnector(BaseConnector):
             summary = action_result.update_summary({})
             summary["msg"] = response.get("result_description", "")
             summary["total_objects"] = len(response["result_content"])
-        except:
+        except BaseException:
             return action_result.set_status(phantom.APP_ERROR, consts.APEX_ONE_ERR_SERVER_RES)
 
         return action_result.set_status(phantom.APP_SUCCESS)
